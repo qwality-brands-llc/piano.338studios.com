@@ -39,7 +39,7 @@ html{background:var(--foot)}@supports(height:100dvh){html,body{height:100dvh}}@m
 .b{height:60%;z-index:1;border-radius:0 0 3px 3px;background:var(--body)}
 .w.on,.b.on{background:var(--hit)}.w.on span{color:#fff}
 footer{flex:none;background:var(--foot);color:var(--soft);font-size:14px;text-align:center;padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px)*.6)}footer a{color:inherit}
-@media(max-width:600px) and (min-height:481px){#bed{flex-basis:57%}#say{padding-top:10px}.b{height:57%}.w span{bottom:92px;font-size:19px}#note{font-size:min(26vw,13.5vh)}#sub{margin-top:4px}}
+@media(max-width:600px) and (min-height:481px){#bed{flex-basis:57%}#say{padding-top:10px}.b{height:57%}.w span{font-size:19px}#note{font-size:min(26vw,13.5vh)}#sub{margin-top:4px}}
 @media(max-height:480px){#top{flex-direction:row;gap:20px;padding:4px 16px}#say{flex-direction:row;gap:16px}.logo{height:24px;position:absolute;left:max(24px,env(safe-area-inset-left,0px))}#note,#note.many{font-size:44px}#sub,#fix{margin:0}#nav{padding-bottom:8px}#nav button{min-height:44px}#bed{flex-basis:58%}footer{display:none}}
 </style>
 <i id="full" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;visibility:hidden"></i>
@@ -104,10 +104,11 @@ addEventListener('DOMContentLoaded',()=>load().catch(()=>{}));
 /* ---------- keys ---------- */
 const bed=$('bed'),down=new Map(),fing=new Map();let el={},octs=1;
 function draw(){const W=bed.clientWidth;octs=Math.min(4,Math.max(1,Math.floor((W/46-1)/7)));base=Math.max(MIN,Math.min(MAX-12*octs,base));
-  const n=octs*7+1,k=W/n;let x=0,h='';for(let m=base;m<=base+12*octs;m++){const b=blk(m);
+  const last=base+12*octs-(octs===1?1:0),n=octs*7+(octs===1?0:1),k=W/n; // one octave (portrait) stops at B, for wider keys
+  let x=0,h='';for(let m=base;m<=last;m++){const b=blk(m);
     h+=`<div class="k ${b?'b':'w'}${m%12?'':' c'}" data-m="${m}" role="button" aria-label="${NM[m%12]+oct(m)}" style="left:${b?x*k-k*.31:x*k}px;width:${b?k*.62:k-1}px">${b?'':`<span>${NM[m%12]}${m%12?'':oct(m)}</span>`}</div>`;if(!b)x++}
   bed.innerHTML=h;el={};bed.querySelectorAll('.k').forEach(e=>el[e.dataset.m]=e);down.forEach((_,m)=>el[m]?.classList.add('on'));
-  $('range').textContent=`C${oct(base)} to C${oct(base)+octs}`;$('lo').disabled=base<=MIN;$('hi').disabled=base+12*octs>=MAX}
+  $('range').textContent=`C${oct(base)} to ${NM[last%12]}${oct(last)}`;$('lo').disabled=base<=MIN;$('hi').disabled=base+12*octs>=MAX}
 function show(){const a=[...down.keys()].sort((x,y)=>x-y);if(!a.length)return;$('note').classList.toggle('many',a.length>1);
   $('note').innerHTML=a.slice(0,5).map(m=>nm(NM[m%12])+`<small>${oct(m)}</small>`).join(' ');$('sub').innerHTML=a.length>1?'':a[0]===60?'Middle C':FL[a[0]%12]?'or '+nm(FL[a[0]%12]):''}
 function press(id,m){release(id);fing.set(id,m);down.set(m,(down.get(m)||0)+1);el[m]?.classList.add('on');show();
