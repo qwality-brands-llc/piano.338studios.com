@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Piano | 338 Studios</title>
+<meta name="description" content="A simple reference piano for singers. Tap a key to hear a real grand piano note at A440 and see its name in large type. Two buttons shift the keyboard an octave lower or higher, from C2 to C6. 338 Studios branding: navy field, white keys, purple when pressed. Also: virtual piano, pitch pipe, starting note finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#102136">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-512.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+/* 338 Studios design system, dark theme. Token names match the Penpot file. */
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--body:#102136;/* color.bg.page */--soft:#b9c3cc;/* color.text.body */--logo:#e6f0f2;--ivory:#fff;--line:#b9c3cc;/* neutral.300 */--label:#4d5d6d;/* neutral.500 */--brand:#5e3fde;/* purple.600 */--hit:#7456f1;/* color.action.default */--foot:#00141a/* color.bg.inverse */}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--body);color:#fff;font:500 17px/1.35 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{font:600 16px/1.3 Figtree,system-ui,sans-serif;color:#102136;border:0;background:#fff;border-radius:3px;min-height:48px;padding:0 20px;cursor:pointer;touch-action:manipulation;transition:background .12s cubic-bezier(.455,.03,.515,.955)}
+@media(hover:hover){button:hover{background:#e7ebee}}button:active{background:#b9c3cc}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}button:disabled,button:disabled:hover{background:#2a3c51;color:#7c8a98;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+html{background:var(--foot)}@supports(height:100dvh){html,body{height:100dvh}}@media(display-mode:standalone){html,body{height:100vh}}
+#top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px}
+#note{font-size:clamp(64px,min(34vw,24vh),200px);line-height:1;font-weight:600;white-space:nowrap}
+#note small{font-size:.45em;font-weight:600;margin-left:.05em}
+#note.many{font-size:clamp(34px,min(10vw,12vh),80px)}
+#sub{min-height:26px;margin-top:8px;color:var(--soft);font-size:20px;line-height:1.3}
+#fix{margin-top:12px}[hidden]{display:none!important}
+.logo{height:28px;color:var(--logo);flex:none;display:block}.ac{height:.72em;width:auto;vertical-align:baseline;margin:0 .02em 0 .05em}#sub .ac{height:.85em}
+#say{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px 14px;width:100%;max-width:720px;margin:0 auto}
+#nav button{min-width:112px}#range{font-weight:600;white-space:nowrap;text-align:center}
+#bed{flex:0 1 52%;position:relative;background:var(--foot);overflow:hidden;touch-action:none}
+.k{position:absolute;top:0;touch-action:none}
+.w{height:100%;background:var(--ivory);border-radius:0 0 3px 3px;box-shadow:inset -1px 0 0 var(--line)}
+.w span{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--label);font-weight:600;pointer-events:none}.w.c span{color:var(--brand);font-weight:700}
+.b{height:60%;z-index:1;border-radius:0 0 3px 3px;background:var(--body)}
+.w.on,.b.on{background:var(--hit)}.w.on span{color:#fff}
+footer{flex:none;background:var(--foot);color:var(--soft);font-size:14px;text-align:center;padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px)*.6)}footer a{color:inherit}
+@media(max-width:600px) and (min-height:481px){#bed{flex-basis:57%}#say{padding-top:10px}.b{height:57%}.w span{bottom:92px;font-size:19px}#note{font-size:min(26vw,13.5vh)}#sub{margin-top:4px}}
+@media(max-height:480px){#top{flex-direction:row;gap:20px;padding:4px 16px}#say{flex-direction:row;gap:16px}.logo{height:24px;position:absolute;left:max(24px,env(safe-area-inset-left,0px))}#note,#note.many{font-size:44px}#sub,#fix{margin:0}#nav{padding-bottom:8px}#nav button{min-height:44px}#bed{flex-basis:58%}footer{display:none}}
+</style>
+<i id="full" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;visibility:hidden"></i>
+<main id="top"><svg class="logo" viewBox="0 0 5327 1051" role="img" aria-label="338 Studios"><path d="M75.5 38H38V75.5V975.5V1013H75.5H1875.5H1913V975.5V75.5V38H1875.5H75.5Z" fill="none" stroke="currentColor" stroke-width="75"/><path fill="currentColor" fill-rule="evenodd" d="M1725.85 654.577C1725.85 757.512 1641.68 825.851 1514.34 825.851C1388.72 825.851 1303.68 757.512 1303.68 654.577C1303.68 590.937 1334.88 540.964 1402.82 512.348C1348.55 485.439 1325.9 440.165 1325.9 387.203C1325.9 290.674 1400.25 227.888 1514.34 227.888C1629.28 227.888 1704.49 290.674 1704.49 387.203C1704.49 440.165 1680.56 487.148 1624.16 512.775C1694.23 541.392 1725.85 591.364 1725.85 654.577ZM1393.42 648.598C1393.42 704.977 1441.27 746.834 1514.34 746.834C1589.55 746.834 1636.98 704.977 1636.98 648.598C1636.98 590.51 1589.55 553.778 1514.34 553.778C1441.27 553.778 1393.42 590.51 1393.42 648.598ZM1514.34 307.332C1453.66 307.332 1414.35 343.637 1414.35 391.047C1414.35 443.155 1453.66 476.47 1514.34 476.47C1576.3 476.47 1616.04 443.155 1616.04 391.047C1616.04 343.637 1576.3 307.332 1514.34 307.332ZM1161.27 656.286C1161.27 754.523 1078.8 825.851 965.564 825.851C870.704 825.851 794.644 777.16 761.315 695.58L836.52 654.15C858.312 707.967 905.742 741.709 963.855 741.709C1024.96 741.709 1069.4 704.977 1069.4 655.004C1069.4 600.334 1021.11 562.747 951.036 562.747H878.822V484.585H951.036C1005.73 484.585 1055.72 455.968 1055.72 393.609C1055.72 345.345 1014.28 311.603 954.882 311.603C894.632 311.603 852.757 354.315 836.092 394.891L761.315 354.742C793.363 276.58 866.431 228.743 953.172 228.743C1067.69 228.743 1147.59 295.8 1147.59 392.328C1147.59 450.416 1114.69 500.388 1064.27 520.463C1122.81 540.11 1161.27 593.5 1161.27 656.286ZM626.163 656.286C626.163 754.523 543.694 825.851 430.46 825.851C335.6 825.851 259.541 777.16 226.211 695.58L301.416 654.15C323.208 707.967 370.638 741.709 428.751 741.709C489.855 741.709 534.294 704.977 534.294 655.004C534.294 600.334 486.009 562.747 415.932 562.747H343.719V484.585H415.932C470.626 484.585 520.62 455.968 520.62 393.609C520.62 345.345 479.172 311.603 419.778 311.603C359.529 311.603 317.653 354.315 300.989 394.891L226.211 354.742C258.259 276.58 331.327 228.743 418.069 228.743C532.585 228.743 612.489 295.8 612.489 392.328C612.489 450.416 579.587 500.388 529.166 520.463C587.706 540.11 626.163 593.5 626.163 656.286Z"/><path fill="currentColor" fill-rule="evenodd" d="M5159.52 449.829C5119.2 449.829 5090.59 467.596 5090.59 496.631C5090.59 527.398 5126.57 540.399 5184.67 563.366C5289.15 604.534 5326.43 634.869 5326.43 698.138C5326.43 782.641 5241.46 825.976 5162.99 825.976C5072.82 825.976 5009.95 774.407 4983.51 717.205L5050.71 675.17C5074.11 718.938 5110.97 751.44 5162.99 751.44C5208.08 751.44 5241.46 731.072 5241.46 701.605C5241.46 675.17 5217.62 660.003 5153.89 635.302C5074.98 604.534 5005.62 582.434 5005.62 497.064C5005.62 417.761 5084.52 375.293 5159.52 375.293C5240.16 375.293 5298.25 420.361 5325.56 468.463L5263.14 514.831C5242.76 480.597 5204.18 449.829 5159.52 449.829ZM4630.52 825.976C4500.89 825.976 4407.25 732.372 4407.25 601.068C4407.25 469.763 4500.89 375.293 4630.52 375.293C4760.14 375.293 4855.52 469.763 4855.52 601.068C4855.52 732.372 4760.14 825.976 4630.52 825.976ZM4630.52 454.596C4546.41 454.596 4493.08 515.698 4493.08 601.068C4493.08 686.437 4546.41 747.106 4630.52 747.106C4714.62 747.106 4770.55 686.437 4770.55 601.068C4770.55 515.698 4714.62 454.596 4630.52 454.596ZM4163.94 383.96H4248.48V817.309H4163.94V383.96ZM3781.9 817.309H3603.28V383.96H3781.9C3910.66 383.96 4005.17 475.83 4005.17 601.068C4005.17 726.305 3910.66 817.309 3781.9 817.309ZM3781.03 456.763H3687.82V743.206H3781.03C3864.7 743.206 3919.76 680.804 3919.76 601.068C3919.76 521.765 3864.7 456.763 3781.03 456.763ZM3234.69 825.976C3122.83 825.976 3048.27 760.973 3048.27 660.436V383.96H3132.8V657.403C3132.8 712.872 3172.26 748.406 3234.69 748.406C3296.68 748.406 3336.57 712.872 3336.57 657.403V383.96H3421.1V660.436C3421.1 760.973 3346.54 825.976 3234.69 825.976ZM2772.88 817.309H2688.34V456.329H2548.74V383.96H2911.61V456.329H2772.88V817.309ZM2443.3 698.138C2443.3 782.641 2358.32 825.976 2279.85 825.976C2189.68 825.976 2126.82 774.407 2100.37 717.205L2167.57 675.17C2190.98 718.938 2227.83 751.44 2279.85 751.44C2324.94 751.44 2358.32 731.072 2358.32 701.605C2358.32 675.17 2334.48 660.003 2270.75 635.302C2191.85 604.534 2122.48 582.434 2122.48 497.064C2122.48 417.761 2201.38 375.293 2276.39 375.293C2357.02 375.293 2415.12 420.361 2442.43 468.463L2380 514.831C2359.62 480.597 2321.04 449.829 2276.39 449.829C2236.07 449.829 2207.46 467.596 2207.46 496.631C2207.46 527.398 2243.44 540.399 2301.53 563.366C2406.01 604.534 2443.3 634.869 2443.3 698.138Z"/></svg><div id="say"><div id="note">C<small>3</small></div><div id="sub">Tap a key</div><button id="fix" hidden>Sound is blocked. Tap to turn on</button></div></main>
+<nav id="nav" aria-label="Octave"><button id="lo">Go lower</button><div id="range"></div><button id="hi">Go higher</button></nav>
+<div id="bed"></div>
+<footer>Salamander Grand, Alexander Holm, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, edited</footer>
+
+<script>{
+const $=i=>document.getElementById(i),MIN=36,MAX=84,NM=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],FL={1:'D♭',3:'E♭',6:'G♭',8:'A♭',10:'B♭'};
+const SH='<svg class="ac" viewBox="0 0 60 100" aria-hidden="true"><path d="M20 8v88M40 4v88M5 40l50-12M5 72l50-12" fill="none" stroke="currentColor" stroke-width="9"/></svg>',FT='<svg class="ac" viewBox="0 0 46 100" aria-hidden="true"><path d="M10 2v90C24 82 40 70 40 57c0-14-18-16-30-1" fill="none" stroke="currentColor" stroke-width="9"/></svg>',nm=s=>s.replace('♯',SH).replace('♭',FT);
+const blk=m=>m%12 in FL,oct=m=>Math.floor(m/12)-1,freq=m=>440*2**((m-69)/12);
+let base=48;try{base=+localStorage.getItem('warmup-piano-base')||48}catch{}
+
+/* ---------- sound ---------- */
+// Each recording: [tuning error in cents, loudness]. Playback cancels the error, so every key lands on A440 equal temperament.
+const S={36:[-11.4,.08],39:[-10.7,.1],42:[-5.0,.1143],45:[-5.6,.0922],51:[-1.8,.101],54:[-5.0,.0516],57:[0.7,.0417],60:[-1.0,.1008],63:[1.5,.0607],66:[-3.2,.0757],69:[0.5,.0495],72:[5.4,.0307],75:[3.0,.0455],78:[5.2,.0532],81:[7.4,.0373],84:[7.9,.0277]};
+const AC=window.AudioContext||window.webkitAudioContext,buf={};
+let ctx,out,wave,tries=0,pending=null,media;
+function build(){try{ctx?.close()}catch{}
+  ctx=new AC({latencyHint:'interactive'});out=ctx.createGain();out.gain.value=1.6;
+  const l=ctx.createDynamicsCompressor();l.threshold.value=-8;l.ratio.value=8;l.attack.value=.003;l.release.value=.2;out.connect(l).connect(ctx.destination);
+  wave=ctx.createPeriodicWave(new Float32Array(7),new Float32Array([0,1,.5,.28,.14,.07,.04]));
+  ctx.onstatechange=ready}
+function ready(){if(ctx.state!=='running')return;tries=0;$('fix').hidden=true;
+  if(pending){const p=pending;pending=null;if(Date.now()-p.t<2500)sound(p.m)}}
+// iPhones mute web audio with the silent switch unless the page counts as media playback.
+// Newer iOS takes the audioSession request; a silent looping clip does the same on older ones.
+function asMedia(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(!('ontouchend' in window))return;
+  if(!media){const n=8000,d=new DataView(new ArrayBuffer(44+n)),t=(o,s)=>[...s].forEach((c,i)=>d.setUint8(o+i,c.charCodeAt()));
+    t(0,'RIFF');d.setUint32(4,36+n,true);t(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);t(36,'data');d.setUint32(40,n,true);
+    for(let i=0;i<n;i++)d.setUint8(44+i,128);media=new Audio(URL.createObjectURL(new Blob([d],{type:'audio/wav'})));media.loop=true;media.setAttribute('playsinline','')}
+  if(media.paused)media.play().catch(()=>{})}
+let check=0;
+function unlock(real){asMedia();if(!ctx)build();if(ctx.state==='running')return;
+  if(real&&++tries>2){tries=0;build()}              // a context iOS refuses to wake is replaced
+  ctx.resume().then(ready,()=>{});
+  if(real){clearTimeout(check);check=setTimeout(()=>{$('fix').hidden=ctx.state==='running'},700)}}
+// Finger down does not count as permission on iPhone; finger up and click do.
+addEventListener('pointerdown',()=>unlock(false),true);
+for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,()=>unlock(true),true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){media?.pause();voices.forEach(v=>end(v,.05))}});
+
+const voices=new Set();
+function end(v,tau){if(v.off)return;v.off=true;const t=ctx.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,tau);try{v.n.stop(t+tau*8)}catch{}}
+function sound(m){
+  voices.forEach(v=>{if(!down.has(v.m)||v.m===m)end(v,.1)});      // a note rings until the next one
+  const g=ctx.createGain(),v={m,g};g.connect(out);let k=null;for(const s in buf)if(k===null||Math.abs(s-m)<Math.abs(k-m))k=+s;
+  if(k!==null&&Math.abs(k-m)<4){const n=v.n=ctx.createBufferSource(),[c,l]=S[k];n.buffer=buf[k].b;n.playbackRate.value=2**((m-k)/12-c/1200);
+    g.gain.value=Math.min(2.2,Math.max(.6,(.075/l)**.65));n.connect(g);n.start(0,buf[k].at)}
+  else{const n=v.n=ctx.createOscillator(),t=ctx.currentTime;n.setPeriodicWave(wave);n.frequency.value=freq(m);n.connect(g);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.01);g.gain.setTargetAtTime(0,t+.02,1.4);n.start();n.stop(t+7)}
+  voices.add(v);v.n.onended=()=>{voices.delete(v);g.disconnect()}}
+async function load(){const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,dc=new O(1,1,44100),D=await (await fetch('samples.json')).json();
+  for(const k of Object.keys(D).map(Number).sort((a,b)=>Math.abs(a-base-6)-Math.abs(b-base-6)))try{
+    const s=atob(D[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+    const b=await new Promise((y,n)=>dc.decodeAudioData(u.buffer,y,n)),d=b.getChannelData(0);let p=0,i=0;for(let j=0;j<d.length;j+=3)p=Math.max(p,Math.abs(d[j]));while(Math.abs(d[i])<p*.01)i++;
+    buf[k]={b,at:Math.max(0,i/b.sampleRate-.003)}}catch{}}
+addEventListener('DOMContentLoaded',()=>load().catch(()=>{}));
+
+/* ---------- keys ---------- */
+const bed=$('bed'),down=new Map(),fing=new Map();let el={},octs=1;
+function draw(){const W=bed.clientWidth;octs=Math.min(4,Math.max(1,Math.floor((W/46-1)/7)));base=Math.max(MIN,Math.min(MAX-12*octs,base));
+  const n=octs*7+1,k=W/n;let x=0,h='';for(let m=base;m<=base+12*octs;m++){const b=blk(m);
+    h+=`<div class="k ${b?'b':'w'}${m%12?'':' c'}" data-m="${m}" role="button" aria-label="${NM[m%12]+oct(m)}" style="left:${b?x*k-k*.31:x*k}px;width:${b?k*.62:k-1}px">${b?'':`<span>${NM[m%12]}${m%12?'':oct(m)}</span>`}</div>`;if(!b)x++}
+  bed.innerHTML=h;el={};bed.querySelectorAll('.k').forEach(e=>el[e.dataset.m]=e);down.forEach((_,m)=>el[m]?.classList.add('on'));
+  $('range').textContent=`C${oct(base)} to C${oct(base)+octs}`;$('lo').disabled=base<=MIN;$('hi').disabled=base+12*octs>=MAX}
+function show(){const a=[...down.keys()].sort((x,y)=>x-y);if(!a.length)return;$('note').classList.toggle('many',a.length>1);
+  $('note').innerHTML=a.slice(0,5).map(m=>nm(NM[m%12])+`<small>${oct(m)}</small>`).join(' ');$('sub').innerHTML=a.length>1?'':a[0]===60?'Middle C':FL[a[0]%12]?'or '+nm(FL[a[0]%12]):''}
+function press(id,m){release(id);fing.set(id,m);down.set(m,(down.get(m)||0)+1);el[m]?.classList.add('on');show();
+  if(!ctx)unlock(false);if(ctx.state==='running')sound(m);else pending={m,t:Date.now()}}
+function release(id){const m=fing.get(id);if(m===undefined)return;fing.delete(id);const c=down.get(m)-1;if(c)down.set(m,c);else{down.delete(m);el[m]?.classList.remove('on')}
+  if(pending)pending.t=Date.now()}
+const at=e=>{const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.k');return t?+t.dataset.m:null};
+bed.addEventListener('pointerdown',e=>{if(e.button)return;try{bed.setPointerCapture(e.pointerId)}catch{}const m=at(e);if(m!==null)press(e.pointerId,m)});
+bed.addEventListener('pointermove',e=>{if(!fing.has(e.pointerId))return;const m=at(e);if(m!==null&&m!==fing.get(e.pointerId))press(e.pointerId,m)});
+for(const t of['pointerup','pointercancel','lostpointercapture'])bed.addEventListener(t,e=>release(e.pointerId));
+// Once sound is on, stop iOS from zooming or selecting on fast taps. Before that, leave the tap alone so it can unlock sound.
+bed.addEventListener('touchstart',e=>{if(ctx?.state==='running')e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>e.preventDefault());
+const shift=d=>{base+=d;draw();try{localStorage.setItem('warmup-piano-base',base)}catch{}};
+$('lo').onclick=()=>shift(-12);$('hi').onclick=()=>shift(12);
+const PC='awsedftgyhujk';
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const i=PC.indexOf(e.key.toLowerCase());if(i>=0)press('k'+e.code,base+i)});
+addEventListener('keyup',e=>release('k'+e.code));addEventListener('blur',()=>[...fing.keys()].forEach(release));
+// The Claude phone app can lay the page out taller than the visible screen. Shrink to the part that shows.
+const steps=Array.from({length:201},(_,i)=>i/200),seen=new IntersectionObserver(a=>{const e=a[a.length-1],cut=e.boundingClientRect.bottom-e.intersectionRect.bottom;
+  document.body.style.height=e.isIntersecting&&cut>2&&cut<=140?`calc(100% - ${Math.ceil(cut)}px)`:''},{threshold:steps});seen.observe($('full'));
+const ro=new ResizeObserver(draw);ro.observe(bed);draw();
+}</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
